@@ -1,0 +1,1 @@
+import { Router } from 'express';import { dashboard } from '../controllers/reportsController.js';import { requireAuth,requireRole } from '../middleware/auth.js';import { asyncHandler } from '../utils/http.js';const r=Router();r.get('/dashboard',requireAuth,requireRole('admin','vendedor'),asyncHandler(dashboard));export default r
