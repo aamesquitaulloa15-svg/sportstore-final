@@ -1,0 +1,11 @@
+.box{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px;padding:0 16px;margin:17px 0;border:1px solid #343d48;border-radius:9px;background:rgba(11,16,22,.88);transition:border-color .2s,box-shadow .2s}
+.box:has(.checkboxOn){border-color:rgba(82,212,134,.55);background:rgba(82,212,134,.05)}
+.boxError{border-color:rgba(239,68,68,.55)}
+.checkArea{display:flex;align-items:center;gap:12px;border:0;background:transparent;cursor:pointer;padding:0}
+.checkbox{position:relative;width:26px;height:26px;flex:none;display:grid;place-items:center;border:2px solid #5c6773;border-radius:5px;background:#0d1319;transition:background .2s,border-color .2s}
+.checkboxOn{background:#52d486;border-color:#52d486}
+.label{color:#e9edf2;font-size:14px;font-weight:600}
+.spinner{width:16px;height:16px;border:2px solid #343d48;border-top-color:#fe7701;border-radius:50%;animation:spin .7s linear infinite}
+.badge{display:flex;align-items:center;gap:6px;color:#5f6874;font-size:9px;font-weight:800;line-height:1.25;text-align:left;letter-spacing:.02em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.badge span{display:none}}

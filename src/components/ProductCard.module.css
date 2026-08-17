@@ -1,0 +1,146 @@
+.card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition);
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: var(--radius-lg);
+  background: var(--grad-violet);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+  z-index: 0;
+}
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 12px 40px rgba(124,58,237,0.15), 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-6px) scale(1.01);
+}
+.card:hover::before { opacity: 0.04; }
+.agotado { opacity: .55; filter: grayscale(0.5); }
+.agotado:hover { transform: none; box-shadow: none; border-color: var(--gray-200); }
+
+.img {
+  position: relative;
+  background: linear-gradient(145deg, #f0f4ff 0%, #e8eeff 100%);
+  height: 165px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.img::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+  background: linear-gradient(to top, rgba(255,255,255,0.5), transparent);
+}
+.emoji {
+  font-size: 72px;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,0.15));
+  transition: transform var(--bounce);
+  position: relative; z-index: 1;
+}
+.card:hover .emoji { transform: scale(1.12) rotate(-5deg); }
+.imgReal { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition); }
+.card:hover .imgReal { transform: scale(1.05); }
+
+.badges { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 2; }
+
+.discBadge {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: #fff; font-size: 11px; font-weight: 800;
+  border-radius: var(--radius-sm); padding: 3px 9px;
+  letter-spacing: 0.3px; box-shadow: 0 2px 8px rgba(239,68,68,0.4);
+}
+.nuevo {
+  background: var(--black); color: #fff;
+  font-size: 10px; font-weight: 800;
+  border-radius: var(--radius-sm); padding: 3px 9px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.star {
+  background: var(--grad-accent); color: var(--black);
+  font-size: 10px; font-weight: 800;
+  border-radius: var(--radius-sm); padding: 3px 9px;
+  box-shadow: 0 2px 8px rgba(245,158,11,0.4);
+}
+.poco {
+  position: absolute; bottom: 10px; right: 10px;
+  background: rgba(0,0,0,0.8); color: #fff;
+  font-size: 10px; font-weight: 700;
+  border-radius: var(--radius-sm); padding: 3px 9px;
+  backdrop-filter: blur(8px); z-index: 2;
+}
+.outBadge {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.7);
+  font-size: 13px; font-weight: 800; color: var(--gray-500);
+  letter-spacing: 1px; z-index: 2;
+  backdrop-filter: blur(2px);
+}
+
+.body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 5px; position: relative; z-index: 1; }
+
+.topRow { display: flex; align-items: center; justify-content: space-between; }
+.brand { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
+.rating { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--gray-700); font-weight: 700; }
+.ratingStar { color: var(--accent); font-size: 13px; }
+
+.name { font-size: 15px; font-weight: 800; color: var(--black); line-height: 1.25; letter-spacing: -0.2px; }
+.desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; min-height: 36px; }
+
+.tallaLabel { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+.tallas { display: flex; flex-wrap: wrap; gap: 5px; }
+.t {
+  padding: 4px 9px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--gray-50);
+  font-size: 11px; font-weight: 700; color: var(--gray-600);
+  transition: all var(--bounce);
+}
+.t:hover:not(:disabled) { border-color: var(--violet); background: var(--violet-light); color: var(--violet); transform: scale(1.08); }
+.t:disabled { opacity: .3; cursor: not-allowed; }
+.tActive { background: var(--violet); color: #fff; border-color: var(--violet); box-shadow: 0 2px 8px rgba(124,58,237,0.3); }
+
+.footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gray-100); gap: 8px; }
+.priceBox { display: flex; align-items: baseline; gap: 6px; }
+.price { font-size: 19px; font-weight: 900; color: var(--black); letter-spacing: -0.8px; }
+.oldPrice { font-size: 12px; color: var(--gray-400); text-decoration: line-through; }
+
+.add {
+  padding: 8px 16px; border-radius: var(--radius-sm);
+  background: var(--black); color: #fff;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
+  transition: all var(--bounce); white-space: nowrap;
+}
+.add:hover:not(:disabled) { background: var(--violet); transform: scale(1.05); box-shadow: 0 4px 16px rgba(124,58,237,0.4); }
+.addDone { background: var(--green); box-shadow: 0 4px 16px rgba(16,185,129,0.4); }
+.addDone:hover:not(:disabled) { background: #059669; }
+.addDisabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; }
+.loginToAdd {
+  font-size: 11px; font-weight: 700; color: var(--violet);
+  border: 1.5px solid var(--violet-light);
+  padding: 7px 12px; border-radius: var(--radius-sm);
+  background: var(--violet-light);
+  transition: var(--transition); white-space: nowrap;
+}
+.loginToAdd:hover { background: var(--violet); color: #fff; }
+
+/* V15: tarjetas simétricas, profesionales y adaptables a tema */
+.card{background:var(--surface);border-color:var(--line);min-height:515px}
+.img{height:230px;background:var(--surface-2)}
+.img::after{background:linear-gradient(to top,rgba(0,0,0,.18),transparent)}
+.imgReal{object-fit:cover;object-position:center;aspect-ratio:4/3}
+.body{padding:18px}.brand,.desc,.tallaLabel{color:var(--muted)}
+.name,.price,.rating{color:var(--text)}
+.t{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+.t:hover:not(:disabled){border-color:var(--orange);background:var(--brand-soft);color:var(--orange)}
+.tActive{background:var(--orange)!important;color:#080b0f!important;border-color:var(--orange)!important}
+.footer{border-color:var(--line)}.add{background:var(--orange);color:#080b0f;border:0}.add:hover:not(:disabled){background:var(--orange-2)}
+@media(max-width:560px){.card{min-height:auto}.img{height:260px}}

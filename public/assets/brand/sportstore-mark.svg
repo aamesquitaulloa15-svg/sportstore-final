@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" role="img" aria-label="SportStore">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d867"/><stop offset=".48" stop-color="#d8a42d"/><stop offset="1" stop-color="#9f680b"/></linearGradient></defs>
+<circle cx="310" cy="310" r="285" fill="#020202"/>
+<text x="175" y="455" fill="url(#gold)" font-family="Arial Black, Arial, sans-serif" font-size="330" font-style="italic" font-weight="900">S</text>
+<text x="315" y="455" fill="url(#gold)" font-family="Arial Black, Arial, sans-serif" font-size="330" font-style="italic" font-weight="900">P</text>
+</svg>

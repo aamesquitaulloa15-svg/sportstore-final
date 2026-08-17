@@ -1,0 +1,124 @@
+.carousel {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 159, 10, .22);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .4);
+  margin-bottom: 44px;
+}
+
+.track {
+  display: flex;
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1);
+  height: 300px;
+}
+
+.slide {
+  flex: 0 0 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 60px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  color: #ff8a2e;
+  background: rgba(255, 159, 10, .12);
+  border: 1px solid rgba(255, 159, 10, .4);
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.slide h3 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -1px;
+  max-width: 520px;
+}
+
+.slide p {
+  margin: 0;
+  color: #c9ced6;
+  font-size: 15px;
+  max-width: 460px;
+}
+
+.cta {
+  margin-top: 12px;
+  font-weight: 800;
+  color: #ff8a2e;
+  font-size: 14px;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(6, 9, 13, .55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.arrow:hover {
+  background: rgba(255, 159, 10, .25);
+  border-color: #fe7701;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.arrowLeft { left: 18px; }
+.arrowRight { right: 18px; }
+
+.dots {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .35);
+  cursor: pointer;
+  transition: all .25s ease;
+  padding: 0;
+}
+
+.dotActive {
+  width: 26px;
+  border-radius: 5px;
+  background: #fe7701;
+}
+
+@media (max-width: 680px) {
+  .track { height: 280px; }
+  .slide { padding: 0 26px; }
+  .slide p { display: none; }
+  .arrow { width: 34px; height: 34px; font-size: 18px; }
+}
